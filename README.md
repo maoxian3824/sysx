@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/maoxian3824/sysx/actions/workflows/test.yml/badge.svg)](https://github.com/maoxian3824/sysx/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/sysx-cli.svg)](https://pypi.org/project/sysx-cli/)
-[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#)
 
@@ -215,7 +215,7 @@ python3 -m twine check dist/*      # PyPI 元数据校验
 python3 scripts/check_no_deps.py   # 零依赖校验
 ```
 
-CI 在 Python 3.8 – 3.12（Ubuntu）及 macOS、Windows 上自动运行上述检查，
+CI 在 Python 3.10 – 3.13（Ubuntu）及 macOS、Windows 上自动运行上述检查，
 详见 [.github/workflows/test.yml](.github/workflows/test.yml)。
 
 发布到 PyPI 的完整流程见 [PUBLISHING.md](PUBLISHING.md)。

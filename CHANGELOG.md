@@ -4,6 +4,17 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.2] - 2027-01-01
+
+### Fixed（修复）
+
+- 修复 `.github/workflows/test.yml` 在 Windows runner 上因默认 PowerShell 执行 Bash 循环而报错的问题（相关冒烟步骤统一指定 `shell: bash`），JSON 冒烟临时文件改为工作目录相对路径。
+
+### Changed（变更）
+
+- **最低 Python 版本调整为 3.10**（`requires-python = ">=3.10"`）：Python 3.8 / 3.9 均已停止官方维护，且 GitHub `ubuntu-latest`（Ubuntu 26.04）已不再提供这两个运行时。
+- CI 测试矩阵更新为 Python 3.10 – 3.13（Ubuntu）以及 macOS / Windows（Python 3.11），`pyproject.toml` 补充 3.13 classifier。
+
 ## [1.2.1] - 2027-01-01
 
 ### Fixed（修复）
@@ -61,6 +72,7 @@
 - 人类可读表格与 `--json` 机器可读输出双模式。
 - GitHub Actions 覆盖 Python 3.8 – 3.12 的 Linux / macOS 多平台测试，Release 工作流自动构建 wheel 与 sdist。
 
+[1.2.2]: https://github.com/maoxian3824/sysx/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/maoxian3824/sysx/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/maoxian3824/sysx/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/maoxian3824/sysx/compare/v1.0.0...v1.1.0

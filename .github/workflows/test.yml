@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
         include:
           # 额外验证 macOS 上的降级行为（无 /proc）
           - os: macos-latest
@@ -36,6 +36,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: 显示环境信息
+        shell: bash
         run: |
           python --version
           uname -a
@@ -51,6 +52,7 @@ jobs:
         run: python -W error::ResourceWarning -m unittest discover -s tests
 
       - name: 冒烟测试 — 全部子命令可运行
+        shell: bash
         run: |
           for cmd in info mem disk proc net env ports uptime doctor; do
             echo "=== sysx $cmd ==="
@@ -58,15 +60,18 @@ jobs:
           done
 
       - name: 冒烟测试 — JSON 输出合法
+        shell: bash
         run: |
           for cmd in info mem disk proc net env ports uptime doctor; do
-            python sysx.py "$cmd" -j > /tmp/out.json
-            python -c "import json,sys; d=json.load(open('/tmp/out.json')); assert d is not None, 'JSON 输出为 null'" \
+            python sysx.py "$cmd" -j > sysx-smoke-out.json
+            python -c "import json; d=json.load(open('sysx-smoke-out.json', encoding='utf-8')); assert d is not None, 'JSON 输出为 null'" \
               || { echo "FAILED: $cmd JSON 输出非法"; exit 1; }
           done
+          rm -f sysx-smoke-out.json
           echo "所有子命令 JSON 输出合法"
 
       - name: 冒烟测试 — 彩色转义不应出现在管道输出中
+        shell: bash
         run: |
           if python sysx.py uptime | grep -q $'\033\['; then
             echo "FAILED: 非 TTY 环境下输出包含 ANSI 转义序列"

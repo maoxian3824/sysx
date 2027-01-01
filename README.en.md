@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/maoxian3824/sysx/actions/workflows/test.yml/badge.svg)](https://github.com/maoxian3824/sysx/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/sysx-cli.svg)](https://pypi.org/project/sysx-cli/)
-[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#)
 
@@ -227,7 +227,7 @@ python3 -m twine check dist/*      # PyPI metadata check
 python3 scripts/check_no_deps.py   # zero-dependency check
 ```
 
-CI runs the above on Python 3.8–3.12 (Ubuntu), macOS, and Windows automatically; see
+CI runs the above on Python 3.10–3.13 (Ubuntu), macOS, and Windows automatically; see
 [.github/workflows/test.yml](.github/workflows/test.yml).
 
 Full PyPI release instructions: [PUBLISHING.md](PUBLISHING.md).
