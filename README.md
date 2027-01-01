@@ -20,7 +20,7 @@
 - **JSON 输出** — 每个子命令都支持 `-j`，方便喂给 `jq` 或脚本解析
 - **自动配色** — 输出到终端时着色；重定向到文件或管道时自动禁用
 - **只读安全** — 全部操作仅读取 `/proc`、`/sys`，不做任何修改
-- **跨平台降级** — Linux 下功能最全，macOS / Windows 下优雅降级不报错
+- **跨平台降级** — Linux 下功能最全，macOS / Windows 下优雅降级不报错（自动兼容 Windows GBK 等窄编码控制台）
 
 ## 安装
 
@@ -198,7 +198,7 @@ sysx ports -j | jq -r '.[].port'
 |---|---|
 | Linux | 完整支持 |
 | macOS | 部分支持（无 `/proc`，`info`/`disk`/`doctor` 可用） |
-| Windows | 基础支持（`info`/`doctor` 可用） |
+| Windows | 基础支持（全部子命令可运行，无 `/proc` 项自动降级提示；兼容 GBK 终端） |
 
 ## 开发
 
@@ -215,7 +215,7 @@ python3 -m twine check dist/*      # PyPI 元数据校验
 python3 scripts/check_no_deps.py   # 零依赖校验
 ```
 
-CI 在 Python 3.8 – 3.12 矩阵及 macOS 上自动运行上述检查，
+CI 在 Python 3.8 – 3.12（Ubuntu）及 macOS、Windows 上自动运行上述检查，
 详见 [.github/workflows/test.yml](.github/workflows/test.yml)。
 
 发布到 PyPI 的完整流程见 [PUBLISHING.md](PUBLISHING.md)。

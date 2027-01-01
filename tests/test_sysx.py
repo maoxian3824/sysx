@@ -196,6 +196,21 @@ class TestSubcommands(unittest.TestCase):
                 self.assertTrue(out.strip(), f"{cmd} 无输出")
                 self.assertEqual(err.strip(), "", f"{cmd} 输出到了 stderr: {err}")
 
+    def test_narrow_encoding_console_no_crash(self):
+        """模拟 GBK / ASCII 严格编码终端，所有子命令与帮助信息都不得因 Unicode 编码崩溃。"""
+        cmds = ["--help", "--version"] + SUBCOMMANDS
+        for enc in ("gbk", "ascii"):
+            env = dict(os.environ, PYTHONIOENCODING=f"{enc}:strict", PYTHONUTF8="0")
+            for cmd in cmds:
+                with self.subTest(encoding=enc, cmd=cmd):
+                    proc = subprocess.run(
+                        [sys.executable, os.path.join(ROOT, "sysx.py"), cmd],
+                        capture_output=True, timeout=60, env=env,
+                    )
+                    err = proc.stderr.decode(enc, errors="replace")
+                    self.assertEqual(proc.returncode, 0, f"{enc} 下 {cmd} 退出码 {proc.returncode}: {err}")
+                    self.assertNotIn("UnicodeEncodeError", err)
+
     def test_all_subcommands_json_valid(self):
         for cmd in SUBCOMMANDS:
             with self.subTest(cmd=cmd):

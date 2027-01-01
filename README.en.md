@@ -20,7 +20,7 @@ subcommands. Great for CI scripts, container images, or simply remembering fewer
 - **JSON output** — every subcommand supports `-j`, ready for `jq` or scripts
 - **Auto color** — colored in a terminal; auto-disabled when redirected to a file or pipe
 - **Read-only & safe** — only reads `/proc` and `/sys`; never modifies anything
-- **Graceful degradation** — full on Linux; degrades cleanly on macOS / Windows without errors
+- **Graceful degradation** — full on Linux; degrades cleanly on macOS / Windows without errors (including Windows GBK/legacy console encodings)
 
 ## Installation
 
@@ -210,7 +210,7 @@ device and filters snapshot-layer mounts, yielding a clean disk list.
 |---|---|
 | Linux | Full support |
 | macOS | Partial (no `/proc`; `info`/`disk`/`doctor` work) |
-| Windows | Basic (`info`/`doctor` work) |
+| Windows | Basic (all subcommands run and degrade cleanly without `/proc`; GBK-safe console output) |
 
 ## Development
 
@@ -227,7 +227,7 @@ python3 -m twine check dist/*      # PyPI metadata check
 python3 scripts/check_no_deps.py   # zero-dependency check
 ```
 
-CI runs the above on Python 3.8–3.12 and macOS automatically; see
+CI runs the above on Python 3.8–3.12 (Ubuntu), macOS, and Windows automatically; see
 [.github/workflows/test.yml](.github/workflows/test.yml).
 
 Full PyPI release instructions: [PUBLISHING.md](PUBLISHING.md).

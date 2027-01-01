@@ -23,6 +23,9 @@ jobs:
           # 额外验证 macOS 上的降级行为（无 /proc）
           - os: macos-latest
             python-version: "3.11"
+          # 额外验证 Windows 控制台与窄编码兼容性
+          - os: windows-latest
+            python-version: "3.11"
 
     steps:
       - uses: actions/checkout@v5

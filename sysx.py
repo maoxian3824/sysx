@@ -19,7 +19,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 # 系统级常量，用于 /proc 解析
 try:
@@ -149,10 +149,33 @@ def emit(data, as_json, renderer):
         print()
 
 
+def _can_encode(text, stream=None):
+    """判断目标流编码能否无损编码 text（例如 GBK 控制台不含 ▸/✓）。"""
+    stream = stream if stream is not None else sys.stdout
+    enc = getattr(stream, "encoding", None) or "utf-8"
+    try:
+        text.encode(enc)
+        return True
+    except (UnicodeEncodeError, LookupError):
+        return False
+
+
+def _harden_streams():
+    """为 stdout/stderr 加 errors='replace' 兜底，避免窄编码下打印或报错时二次崩溃。"""
+    for stream in (sys.stdout, sys.stderr):
+        reconf = getattr(stream, "reconfigure", None)
+        if callable(reconf):
+            try:
+                reconf(errors="replace")
+            except (ValueError, OSError):
+                pass
+
+
 def section(title):
     """打印小节标题。"""
+    mark = "▸" if _can_encode("▸") else ">"
     print()
-    print(_paint(f"▸ {title}", C.BOLD + C.CYAN))
+    print(_paint(f"{mark} {title}", C.BOLD + C.CYAN))
 
 
 # ---------------------------------------------------------------- info 子命令
@@ -929,7 +952,9 @@ def render_doctor(data):
         return
     passed = sum(1 for c in data if c["ok"])
     for c in data:
-        mark = _paint("✓", C.GREEN) if c["ok"] else _paint("✗", C.RED)
+        ok_mark = "✓" if _can_encode("✓") else ("√" if _can_encode("√") else "+")
+        ng_mark = "✗" if _can_encode("✗") else ("×" if _can_encode("×") else "-")
+        mark = _paint(ok_mark if c["ok"] else ng_mark, C.GREEN if c["ok"] else C.RED)
         name = c["name"].ljust(14)
         detail = c["detail"]
         if not c["ok"]:
@@ -994,6 +1019,7 @@ def build_parser():
 
 
 def main(argv=None):
+    _harden_streams()
     parser = build_parser()
     args = parser.parse_args(argv)
 

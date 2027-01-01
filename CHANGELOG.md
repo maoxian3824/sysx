@@ -4,6 +4,18 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2027-01-01
+
+### Fixed（修复）
+
+- Windows 窄编码控制台（如中文系统默认 GBK 终端）输出 `doctor` 的 `✓/✗`、小节标题 `▸` 时触发 `UnicodeEncodeError` 导致进程退出码 1 的问题。
+- 异常兜底打印 `exc` 文本时又包含不可编码字符，导致在 `except` 中二次抛出 `UnicodeEncodeError` 的问题（stdout/stderr 统一加 `errors="replace"` 兜底，符号按流编码自动降级为 `√/×` 或 ASCII 标记）。
+
+### Added（新增）
+
+- 新增窄编码控制台（GBK / ASCII strict）全子命令回归测试。
+- CI 测试矩阵加入 `windows-latest`（Python 3.11），`pyproject.toml` 补充 Windows 平台 classifier。
+
 ## [1.2.0] - 2026-10-15
 
 ### Changed（变更）
@@ -49,6 +61,7 @@
 - 人类可读表格与 `--json` 机器可读输出双模式。
 - GitHub Actions 覆盖 Python 3.8 – 3.12 的 Linux / macOS 多平台测试，Release 工作流自动构建 wheel 与 sdist。
 
+[1.2.1]: https://github.com/maoxian3824/sysx/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/maoxian3824/sysx/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/maoxian3824/sysx/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/maoxian3824/sysx/releases/tag/v1.0.0
