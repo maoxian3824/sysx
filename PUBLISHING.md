@@ -69,13 +69,25 @@ sysx info               # 运行用命令名
 
 ## 发布流程
 
-### 方式一：手动触发（推荐首次使用）
+### 方式一：打 tag 自动发布（默认推荐）
+
+升版本号、更新 CHANGELOG 并推送后：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+推送任意 `v*` 标签都会同时创建 **GitHub Release** 并自动发布到 **PyPI**（OIDC 鉴权）。
+注意 PyPI 不允许覆盖同名版本，重复推已发布过的版本号时 PyPI 发布会失败。
+
+### 方式二：手动触发（用于补发指定 tag）
 
 1. 打开 https://github.com/maoxian3824/sysx/actions/workflows/release.yml
 2. 点击 **Run workflow**
 3. 填写：
    - **tag**：`v1.0.0`
-   - **publish_to_pypi**：勾选 ✅
+   - **publish_to_pypi**：勾选 ✅（只建 GitHub Release 则不勾）
 4. 点击 **Run workflow**
 
 工作流会依次执行：
@@ -84,21 +96,7 @@ sysx info               # 运行用命令名
 运行测试 → 构建 wheel/sdist → 校验零依赖 → twine check
    → 校验版本号与 tag 一致 → 校验包名
    → 创建 GitHub Release
-   → 发布到 PyPI（OIDC 鉴权）
-```
-
-### 方式二：打 tag 自动发布
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-> 注意：默认配置下，打 tag 只会创建 GitHub Release，**不会**自动发布到 PyPI。
-> 如需打 tag 即发布，修改 `.github/workflows/release.yml` 中 `pypi` job 的 `if` 条件：
-
-```yaml
-if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+   → 发布到 PyPI（勾选 publish_to_pypi 或推 tag 时）
 ```
 
 ---
